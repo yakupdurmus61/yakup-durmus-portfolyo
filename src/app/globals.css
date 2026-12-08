@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-page: #f7f6f2;
+  --bg-section-alt: #f1efe9;
+  --bg-card: #ffffff;
+  --bg-card-inner: #f7f6f2;
+  --border-subtle: #e5e3db;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent-burgundy: #881337;
+  --accent-burgundy-hover: #9f1239;
+  --accent-blue: #0284c7;
+  --accent-blue-soft: rgba(2, 132, 199, 0.09);
+  --accent-blue-border: rgba(2, 132, 199, 0.22);
+  --accent-burgundy-soft: rgba(136, 19, 55, 0.08);
+  --accent-burgundy-border: rgba(136, 19, 55, 0.22);
+}
+
+.dark {
+  --bg-page: #090b10;
+  --bg-section-alt: #0c0f17;
+  --bg-card: #121622;
+  --bg-card-inner: #0d111b;
+  --border-subtle: #1e2538;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent-burgundy: #9f1239;
+  --accent-burgundy-hover: #be123c;
+  --accent-blue: #38bdf8;
+  --accent-blue-soft: rgba(56, 189, 248, 0.1);
+  --accent-blue-border: rgba(56, 189, 248, 0.22);
+  --accent-burgundy-soft: rgba(159, 18, 57, 0.14);
+  --accent-burgundy-border: rgba(159, 18, 57, 0.34);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Subtle engineering blueprint dot grid */
+.bg-engineering-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(15, 23, 42, 0.08) 1px,
+    transparent 0
+  );
+  background-size: 28px 28px;
+}
+
+.dark .bg-engineering-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(148, 163, 184, 0.12) 1px,
+    transparent 0
+  );
+}
+
+/* Hero subtle ambient radial glows (10-12% opacity, zero legibility impact) */
+.hero-ambient-glow {
+  background:
+    radial-gradient(
+      620px circle at 14% 8%,
+      rgba(136, 19, 55, 0.08),
+      transparent 65%
+    ),
+    radial-gradient(
+      620px circle at 88% 10%,
+      rgba(2, 132, 199, 0.08),
+      transparent 65%
+    );
+}
+
+.dark .hero-ambient-glow {
+  background:
+    radial-gradient(
+      640px circle at 14% 6%,
+      rgba(159, 18, 57, 0.12),
+      transparent 62%
+    ),
+    radial-gradient(
+      640px circle at 88% 8%,
+      rgba(56, 189, 248, 0.11),
+      transparent 62%
+    );
+}
