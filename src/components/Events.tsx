@@ -1,10 +1,12 @@
 "use client";
 
 import { CalendarDays, Users } from "lucide-react";
-import { EVENTS } from "@/data/portfolio";
+import { useLanguage } from "./LanguageProvider";
 import { Reveal, SectionHeader } from "./MotionWrapper";
 
 export function Events() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="etkinlikler"
@@ -13,14 +15,14 @@ export function Events() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="04"
-          eyebrow="Etkinlikler & Deneyim"
-          title="Teknoloji Toplulukları ve Etkinlikler"
-          description="Sektör profesyonelleriyle bilgi paylaşımında bulunduğum, teknik atölyeler ve geliştirici buluşmalarına aktif katılım sağladığım topluluk etkinlikleri."
+          eyebrow={t.events.eyebrow}
+          title={t.events.title}
+          description={t.events.description}
         />
 
         <div className="relative ml-3 border-l border-[#D6D3C9] pl-7 sm:ml-4 sm:pl-10 dark:border-[#1E2538]">
           <div className="space-y-6">
-            {EVENTS.map((event, idx) => (
+            {t.events.items.map((event, idx) => (
               <Reveal key={event.id} delay={idx * 0.08}>
                 <div className="relative rounded-2xl border border-[#E5E3DB] bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0284C7]/45 hover:shadow-md dark:border-[#1E2538] dark:bg-[#121622] dark:shadow-none dark:hover:border-[#38BDF8]/50">
                   {/* Timeline Node */}

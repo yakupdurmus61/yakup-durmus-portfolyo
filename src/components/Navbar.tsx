@@ -3,10 +3,13 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { NAV_LINKS, SITE_CONFIG } from "@/data/portfolio";
+import { SHARED_CONFIG } from "@/i18n/translations";
+import { useLanguage } from "./LanguageProvider";
+import { LanguageToggle } from "./LanguageToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
+  const { t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -39,16 +42,19 @@ export function Navbar() {
           className="group flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#38BDF8]"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#881337] font-mono text-xs font-bold tracking-tight text-[#F8FAFC] shadow-xs transition-all group-hover:scale-105 group-hover:bg-[#9F1239] dark:bg-[#9F1239] dark:group-hover:bg-[#BE123C]">
-            {SITE_CONFIG.initials}
+            {SHARED_CONFIG.initials}
           </span>
           <span className="text-sm font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
-            {SITE_CONFIG.name}
+            {SHARED_CONFIG.name}
           </span>
         </a>
 
         {/* Desktop Nav */}
-        <nav aria-label="Ana navigasyon" className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((link) => (
+        <nav
+          aria-label={t.nav.mainNavLabel}
+          className="hidden items-center gap-1 md:flex"
+        >
+          {t.nav.links.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -59,13 +65,14 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Actions */}
+        {/* Actions: Language Switcher + Theme Toggle + Mobile Menu */}
         <div className="flex items-center gap-2">
+          <LanguageToggle />
           <ThemeToggle />
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? "Menüyü kapat" : "Menüyü aç"}
+            aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={mobileOpen}
             className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#E5E3DB] bg-white text-[#0F172A] transition-colors hover:border-[#0284C7]/40 hover:text-[#0284C7] md:hidden dark:border-[#1E2538] dark:bg-[#121622] dark:text-[#F8FAFC] dark:hover:border-[#38BDF8]/50 dark:hover:text-[#38BDF8]"
           >
@@ -82,11 +89,11 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            aria-label="Mobil navigasyon"
+            aria-label={t.nav.mobileNavLabel}
             className="overflow-hidden border-t border-[#E5E3DB] bg-[#F7F6F2]/95 backdrop-blur-md md:hidden dark:border-[#1E2538] dark:bg-[#090B10]/95"
           >
             <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6">
-              {NAV_LINKS.map((link) => (
+              {t.nav.links.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}

@@ -11,7 +11,8 @@ import {
   Star,
   Users,
 } from "lucide-react";
-import { SITE_CONFIG } from "@/data/portfolio";
+import { SHARED_CONFIG, type Locale } from "@/i18n/translations";
+import { useLanguage } from "./LanguageProvider";
 import { Reveal } from "./MotionWrapper";
 
 interface GitHubProfile {
@@ -33,9 +34,9 @@ interface GitHubRepo {
 
 type FetchStatus = "loading" | "ready" | "error";
 
-function formatTurkishDate(isoDate: string): string {
+function formatLocalizedDate(isoDate: string, locale: Locale): string {
   try {
-    return new Intl.DateTimeFormat("tr-TR", {
+    return new Intl.DateTimeFormat(locale === "tr" ? "tr-TR" : "en-US", {
       day: "numeric",
       month: "short",
       year: "numeric",
@@ -46,6 +47,7 @@ function formatTurkishDate(isoDate: string): string {
 }
 
 export function GitHubActivity() {
+  const { locale, t } = useLanguage();
   const [status, setStatus] = useState<FetchStatus>("loading");
   const [profile, setProfile] = useState<GitHubProfile | null>(null);
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
@@ -57,12 +59,12 @@ export function GitHubActivity() {
     async function loadGitHubData() {
       try {
         const [userRes, reposRes] = await Promise.all([
-          fetch(`https://api.github.com/users/${SITE_CONFIG.githubUsername}`, {
+          fetch(`https://api.github.com/users/${SHARED_CONFIG.githubUsername}`, {
             headers: { Accept: "application/vnd.github+json" },
             signal: controller.signal,
           }),
           fetch(
-            `https://api.github.com/users/${SITE_CONFIG.githubUsername}/repos?sort=updated&per_page=4`,
+            `https://api.github.com/users/${SHARED_CONFIG.githubUsername}/repos?sort=updated&per_page=4`,
             {
               headers: { Accept: "application/vnd.github+json" },
               signal: controller.signal,
@@ -107,23 +109,23 @@ export function GitHubActivity() {
             <div className="mb-2.5 inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-[#0284C7] uppercase dark:text-[#38BDF8]">
               <span className="inline-flex items-center gap-1.5 rounded border border-[#0284C7]/25 bg-[#0284C7]/10 px-2 py-0.5 dark:border-[#38BDF8]/25 dark:bg-[#38BDF8]/10">
                 <Activity className="h-3 w-3" />
-                Canlı API
+                {t.github.liveBadge}
               </span>
-              <span>GitHub Aktivitesi</span>
+              <span>{t.github.eyebrow}</span>
             </div>
             <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F8FAFC]">
-              Açık Kaynak ve Güncel Depolar
+              {t.github.title}
             </h2>
           </div>
 
           <a
-            href={SITE_CONFIG.social.github}
+            href={SHARED_CONFIG.social.github}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#E5E3DB] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] shadow-2xs transition-colors hover:border-[#0284C7]/50 hover:text-[#0284C7] dark:border-[#1E2538] dark:bg-[#121622] dark:text-[#F8FAFC] dark:shadow-none dark:hover:border-[#38BDF8]/50 dark:hover:text-[#38BDF8]"
           >
             <Github className="h-4 w-4 text-[#0284C7] dark:text-[#38BDF8]" />
-            @{SITE_CONFIG.githubUsername}
+            @{SHARED_CONFIG.githubUsername}
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </Reveal>
@@ -160,24 +162,22 @@ export function GitHubActivity() {
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                    GitHub Canlı İstatistikleri Şu An Yüklenemedi
+                    {t.github.errorTitle}
                   </h3>
                   <p className="mt-1 max-w-xl text-sm text-[#475569] dark:text-[#94A3B8]">
-                    GitHub API istek limiti veya geçici bağlantı sorunu nedeniyle
-                    anlık veriler çekilemedi. Tüm açık depolarımı ve son
-                    güncellemelerimi doğrudan profilimden inceleyebilirsiniz.
+                    {t.github.errorDescription}
                   </p>
                 </div>
               </div>
 
               <a
-                href={SITE_CONFIG.social.github}
+                href={SHARED_CONFIG.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#881337] px-5 py-2.5 text-xs font-semibold text-[#F8FAFC] shadow-xs transition-colors hover:bg-[#9F1239] dark:bg-[#9F1239] dark:hover:bg-[#BE123C]"
               >
                 <Github className="h-4 w-4" />
-                GitHub Profiline Git
+                {t.github.goToProfile}
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
@@ -193,7 +193,7 @@ export function GitHubActivity() {
                 <div className="flex items-center justify-between rounded-2xl border border-[#E5E3DB] bg-white p-5 shadow-xs dark:border-[#1E2538] dark:bg-[#121622] dark:shadow-none">
                   <div>
                     <p className="font-mono text-xs text-[#475569] uppercase dark:text-[#94A3B8]">
-                      Toplam Açık Repo
+                      {t.github.publicReposLabel}
                     </p>
                     <p className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
                       {profile.public_repos}
@@ -209,7 +209,7 @@ export function GitHubActivity() {
                 <div className="flex items-center justify-between rounded-2xl border border-[#E5E3DB] bg-white p-5 shadow-xs dark:border-[#1E2538] dark:bg-[#121622] dark:shadow-none">
                   <div>
                     <p className="font-mono text-xs text-[#475569] uppercase dark:text-[#94A3B8]">
-                      Takipçi
+                      {t.github.followersLabel}
                     </p>
                     <p className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
                       {profile.followers}
@@ -225,14 +225,14 @@ export function GitHubActivity() {
                 <div className="flex items-center justify-between rounded-2xl border border-[#E5E3DB] bg-white p-5 shadow-xs dark:border-[#1E2538] dark:bg-[#121622] dark:shadow-none">
                   <div>
                     <p className="font-mono text-xs text-[#475569] uppercase dark:text-[#94A3B8]">
-                      Veri Kaynağı
+                      {t.github.dataSourceLabel}
                     </p>
                     <p className="mt-1.5 flex items-center gap-2 text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                       <span className="h-2 w-2 rounded-full bg-[#0284C7] dark:bg-[#38BDF8]" />
                       GitHub Public API
                     </p>
                     <p className="mt-0.5 font-mono text-[11px] text-[#475569] dark:text-[#94A3B8]">
-                      Son güncellenen 4 depo
+                      {t.github.latestReposSub}
                     </p>
                   </div>
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#881337]/25 bg-[#881337]/10 text-[#881337] dark:border-[#9F1239]/40 dark:bg-[#9F1239]/20 dark:text-[#FDA4AF]">
@@ -264,15 +264,14 @@ export function GitHubActivity() {
                       </div>
 
                       <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-[#475569] sm:text-sm dark:text-[#94A3B8]">
-                        {repo.description ||
-                          "Bu depo için henüz açıklama eklenmemiş."}
+                        {repo.description || t.github.noDescription}
                       </p>
                     </div>
 
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E3DB]/80 pt-3.5 dark:border-[#1E2538]">
                       <div className="flex items-center gap-2">
                         <span className="rounded-md border border-[#0284C7]/20 bg-[#0284C7]/[0.08] px-2 py-0.5 font-mono text-[11px] font-medium text-[#0284C7] dark:border-[#38BDF8]/20 dark:bg-[#38BDF8]/10 dark:text-[#38BDF8]">
-                          {repo.language || "Genel"}
+                          {repo.language || t.github.generalLanguage}
                         </span>
                         {repo.stargazers_count > 0 && (
                           <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#475569] dark:text-[#94A3B8]">
@@ -284,7 +283,7 @@ export function GitHubActivity() {
 
                       <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#475569] dark:text-[#94A3B8]">
                         <Clock className="h-3 w-3 text-[#0284C7] dark:text-[#38BDF8]" />
-                        {formatTurkishDate(repo.updated_at)}
+                        {formatLocalizedDate(repo.updated_at, locale)}
                       </span>
                     </div>
                   </a>

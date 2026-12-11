@@ -1,7 +1,8 @@
 "use client";
 
 import { Cloud, Code2, Layers, Wrench } from "lucide-react";
-import { SKILL_CATEGORIES, type SkillCategory } from "@/data/portfolio";
+import type { SkillCategory } from "@/i18n/translations";
+import { useLanguage } from "./LanguageProvider";
 import { Reveal, SectionHeader } from "./MotionWrapper";
 
 const ICON_MAP: Record<SkillCategory["icon"], typeof Code2> = {
@@ -12,6 +13,8 @@ const ICON_MAP: Record<SkillCategory["icon"], typeof Code2> = {
 };
 
 export function Skills() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="yetenekler"
@@ -20,13 +23,13 @@ export function Skills() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="02"
-          eyebrow="Teknik Yetenekler"
-          title="Teknoloji Yığını ve Mühendislik Araçları"
-          description="Web, masaüstü yazılım geliştirme, veritabanı mimarisi ve sürüm kontrol süreçlerinde aktif olarak kullandığım diller ve teknolojiler."
+          eyebrow={t.skills.eyebrow}
+          title={t.skills.title}
+          description={t.skills.description}
         />
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {SKILL_CATEGORIES.map((category, idx) => {
+          {t.skills.categories.map((category, idx) => {
             const Icon = ICON_MAP[category.icon];
             return (
               <Reveal key={category.id} delay={idx * 0.06}>

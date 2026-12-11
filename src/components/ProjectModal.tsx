@@ -14,7 +14,8 @@ import {
   Target,
   X,
 } from "lucide-react";
-import type { ProjectItem } from "@/data/portfolio";
+import type { ProjectItem } from "@/i18n/translations";
+import { useLanguage } from "./LanguageProvider";
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -27,6 +28,8 @@ export function ProjectModal({
   onClose,
   onPlaceholderLink,
 }: ProjectModalProps) {
+  const { t } = useLanguage();
+
   useEffect(() => {
     if (!project) return;
 
@@ -84,11 +87,11 @@ export function ProjectModal({
                   {project.featured && (
                     <span className="inline-flex items-center gap-1 rounded-lg border border-[#881337]/25 bg-[#881337]/10 px-2.5 py-1 text-[11px] font-semibold text-[#881337] dark:border-[#9F1239]/40 dark:bg-[#9F1239]/20 dark:text-[#FDA4AF]">
                       <Sparkles className="h-3 w-3" />
-                      Öne Çıkan
+                      {t.projects.featuredBadge}
                     </span>
                   )}
                   <span className="font-mono text-xs text-[#475569] dark:text-[#94A3B8]">
-                    {project.category}
+                    {project.categoryLabel}
                   </span>
                 </div>
                 <h3
@@ -102,7 +105,7 @@ export function ProjectModal({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Detay penceresini kapat"
+                aria-label={t.modal.closeAria}
                 className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#E5E3DB] bg-white text-[#475569] transition-colors hover:border-[#881337]/40 hover:text-[#881337] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:border-[#1E2538] dark:bg-[#121622] dark:text-[#94A3B8] dark:hover:border-[#9F1239]/60 dark:hover:text-[#FDA4AF] dark:focus-visible:outline-[#38BDF8]"
               >
                 <X className="h-4 w-4" />
@@ -111,12 +114,12 @@ export function ProjectModal({
 
             {/* Modal Scrollable Body */}
             <div className="space-y-6 overflow-y-auto px-6 py-6">
-              {/* 1. Çözülen Problem */}
+              {/* 1. Problem Solved */}
               <section className="rounded-xl border border-[#E5E3DB] bg-[#F7F6F2]/70 p-4 sm:p-5 dark:border-[#1E2538] dark:bg-[#0D111B]">
                 <div className="mb-2.5 flex items-center gap-2">
                   <Target className="h-4 w-4 text-[#881337] dark:text-[#FDA4AF]" />
                   <h4 className="font-mono text-xs font-semibold tracking-wider text-[#0F172A] uppercase dark:text-[#F8FAFC]">
-                    1. Çözülen Problem
+                    {t.modal.problemHeading}
                   </h4>
                 </div>
                 <p className="text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
@@ -124,12 +127,12 @@ export function ProjectModal({
                 </p>
               </section>
 
-              {/* 2. Mimari ve Teknik Detaylar */}
+              {/* 2. Architecture & Technical Details */}
               <section>
                 <div className="mb-2.5 flex items-center gap-2">
                   <Cpu className="h-4 w-4 text-[#0284C7] dark:text-[#38BDF8]" />
                   <h4 className="font-mono text-xs font-semibold tracking-wider text-[#0F172A] uppercase dark:text-[#F8FAFC]">
-                    2. Mimari ve Teknik Detaylar
+                    {t.modal.architectureHeading}
                   </h4>
                 </div>
                 <p className="text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
@@ -159,12 +162,12 @@ export function ProjectModal({
                 </div>
               </section>
 
-              {/* 3. Öne Çıkan Özellikler */}
+              {/* 3. Key Features */}
               <section>
                 <div className="mb-2.5 flex items-center gap-2">
                   <Layers className="h-4 w-4 text-[#0284C7] dark:text-[#38BDF8]" />
                   <h4 className="font-mono text-xs font-semibold tracking-wider text-[#0F172A] uppercase dark:text-[#F8FAFC]">
-                    3. Öne Çıkan Özellikler
+                    {t.modal.highlightsHeading}
                   </h4>
                 </div>
                 <ul className="space-y-2 rounded-xl border border-[#E5E3DB] bg-[#F7F6F2]/70 p-4 dark:border-[#1E2538] dark:bg-[#0D111B]">
@@ -180,12 +183,12 @@ export function ProjectModal({
                 </ul>
               </section>
 
-              {/* 4. Bağlantılar */}
+              {/* 4. Links */}
               <section className="border-t border-[#E5E3DB] pt-5 dark:border-[#1E2538]">
                 <div className="mb-3 flex items-center gap-2">
                   <Link2 className="h-4 w-4 text-[#0284C7] dark:text-[#38BDF8]" />
                   <h4 className="font-mono text-xs font-semibold tracking-wider text-[#0F172A] uppercase dark:text-[#F8FAFC]">
-                    4. Bağlantılar
+                    {t.modal.linksHeading}
                   </h4>
                 </div>
 
@@ -208,13 +211,16 @@ export function ProjectModal({
                       onClick={(e) => {
                         if (isPlaceholderUrl(project.githubUrl)) {
                           e.preventDefault();
-                          onPlaceholderLink?.("GitHub", project.shortTitle);
+                          onPlaceholderLink?.(
+                            t.projects.githubLabel,
+                            project.shortTitle
+                          );
                         }
                       }}
                       className="inline-flex items-center gap-2 rounded-xl bg-[#881337] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] shadow-xs transition-colors hover:bg-[#9F1239] dark:bg-[#9F1239] dark:hover:bg-[#BE123C]"
                     >
                       <Github className="h-4 w-4" />
-                      GitHub Deposu
+                      {t.modal.githubRepoButton}
                     </a>
 
                     {project.demoUrl && (
@@ -235,19 +241,22 @@ export function ProjectModal({
                         onClick={(e) => {
                           if (isPlaceholderUrl(project.demoUrl)) {
                             e.preventDefault();
-                            onPlaceholderLink?.("Canlı Demo", project.shortTitle);
+                            onPlaceholderLink?.(
+                              t.projects.liveDemoLabel,
+                              project.shortTitle
+                            );
                           }
                         }}
                         className="inline-flex items-center gap-2 rounded-xl border border-[#0284C7]/30 bg-[#0284C7]/10 px-4 py-2.5 text-xs font-semibold text-[#0284C7] transition-colors hover:border-[#0284C7]/60 hover:bg-[#0284C7]/15 dark:border-[#38BDF8]/30 dark:bg-[#38BDF8]/10 dark:text-[#38BDF8] dark:hover:border-[#38BDF8]/60 dark:hover:bg-[#38BDF8]/20"
                       >
                         <ExternalLink className="h-4 w-4" />
-                        Canlı Demo
+                        {t.modal.liveDemoButton}
                       </a>
                     )}
                   </div>
 
                   <span className="font-mono text-[11px] text-[#475569] dark:text-[#64748B]">
-                    Kapatmak için ESC
+                    {t.modal.escHint}
                   </span>
                 </div>
               </section>

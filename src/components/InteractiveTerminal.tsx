@@ -8,12 +8,8 @@ import {
   Globe,
   Terminal,
 } from "lucide-react";
-import {
-  EDUCATION,
-  PROJECTS,
-  SITE_CONFIG,
-  SKILL_CATEGORIES,
-} from "@/data/portfolio";
+import { SHARED_CONFIG, type TranslationBundle } from "@/i18n/translations";
+import { useLanguage } from "./LanguageProvider";
 
 interface TerminalEntry {
   id: number;
@@ -23,20 +19,11 @@ interface TerminalEntry {
 
 type TerminalOutput =
   | { kind: "help" }
-  | { kind: "hakkimda" }
-  | { kind: "projeler" }
-  | { kind: "yetenekler" }
-  | { kind: "iletisim" }
+  | { kind: "about" }
+  | { kind: "projects" }
+  | { kind: "skills" }
+  | { kind: "contact" }
   | { kind: "error"; raw: string };
-
-const QUICK_COMMANDS = [
-  "help",
-  "hakkimda",
-  "projeler",
-  "yetenekler",
-  "iletisim",
-  "clear",
-] as const;
 
 function normalizeCommand(raw: string): string {
   return raw
@@ -51,6 +38,7 @@ function normalizeCommand(raw: string): string {
 }
 
 export function InteractiveTerminal() {
+  const { t } = useLanguage();
   const [input, setInput] = useState("");
   const [entries, setEntries] = useState<TerminalEntry[]>([]);
   const [cmdHistory, setCmdHistory] = useState<string[]>([]);
@@ -89,19 +77,19 @@ export function InteractiveTerminal() {
         break;
       case "hakkimda":
       case "about":
-        output = { kind: "hakkimda" };
+        output = { kind: "about" };
         break;
       case "projeler":
       case "projects":
-        output = { kind: "projeler" };
+        output = { kind: "projects" };
         break;
       case "yetenekler":
       case "skills":
-        output = { kind: "yetenekler" };
+        output = { kind: "skills" };
         break;
       case "iletisim":
       case "contact":
-        output = { kind: "iletisim" };
+        output = { kind: "contact" };
         break;
       default:
         output = { kind: "error", raw: trimmed };
@@ -147,9 +135,9 @@ export function InteractiveTerminal() {
       <div className="flex items-center justify-between border-b border-[#E5E3DB] pb-4 dark:border-[#1E2538]">
         <div className="flex items-center gap-2 font-mono text-xs font-medium text-[#475569] dark:text-[#94A3B8]">
           <Terminal className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#38BDF8]" />
-          <span>profil.ozet</span>
+          <span>{t.terminal.fileName}</span>
           <span className="rounded border border-[#0284C7]/20 bg-[#0284C7]/[0.08] px-1.5 py-0.5 text-[10px] font-semibold text-[#0284C7] dark:border-[#38BDF8]/20 dark:bg-[#38BDF8]/10 dark:text-[#38BDF8]">
-            interaktif
+            {t.terminal.interactiveBadge}
           </span>
         </div>
         <div className="flex items-center gap-1.5">
@@ -163,40 +151,40 @@ export function InteractiveTerminal() {
       <dl className="mt-5 space-y-3.5 text-sm">
         <div className="flex items-start justify-between gap-4 border-b border-[#E5E3DB]/70 pb-3 dark:border-[#1E2538]/80">
           <dt className="font-mono text-xs text-[#475569] dark:text-[#94A3B8]">
-            ÜNİVERSİTE
+            {t.terminal.specs.universityLabel}
           </dt>
           <dd className="text-right font-medium text-[#0F172A] dark:text-[#F8FAFC]">
-            Muğla Sıtkı Koçman Üni.
+            {t.terminal.specs.universityValue}
             <span className="block text-xs font-normal text-[#475569] dark:text-[#94A3B8]">
-              {EDUCATION.department} ({EDUCATION.grade})
+              {t.terminal.specs.universitySub}
             </span>
           </dd>
         </div>
 
         <div className="flex items-start justify-between gap-4 border-b border-[#E5E3DB]/70 pb-3 dark:border-[#1E2538]/80">
           <dt className="font-mono text-xs text-[#475569] dark:text-[#94A3B8]">
-            UZMANLIK
+            {t.terminal.specs.specialtyLabel}
           </dt>
           <dd className="text-right font-medium text-[#0F172A] dark:text-[#F8FAFC]">
-            Web, Masaüstü & OOP
+            {t.terminal.specs.specialtyValue}
           </dd>
         </div>
 
         <div className="flex items-start justify-between gap-4 border-b border-[#E5E3DB]/70 pb-3 dark:border-[#1E2538]/80">
           <dt className="font-mono text-xs text-[#475569] dark:text-[#94A3B8]">
-            ODAK
+            {t.terminal.specs.focusLabel}
           </dt>
           <dd className="text-right font-medium text-[#0F172A] dark:text-[#F8FAFC]">
-            Lojistik, Otomasyon & ERP
+            {t.terminal.specs.focusValue}
           </dd>
         </div>
 
         <div className="flex items-start justify-between gap-4">
           <dt className="font-mono text-xs text-[#475569] dark:text-[#94A3B8]">
-            TOPLULUK
+            {t.terminal.specs.communityLabel}
           </dt>
           <dd className="text-right font-medium text-[#0F172A] dark:text-[#F8FAFC]">
-            GDG Antalya Katılımcısı
+            {t.terminal.specs.communityValue}
           </dd>
         </div>
       </dl>
@@ -206,19 +194,19 @@ export function InteractiveTerminal() {
         <div className="flex flex-col items-center rounded-xl border border-[#E5E3DB]/80 bg-[#F7F6F2] px-2 py-2 text-center dark:border-[#1E2538] dark:bg-[#0D111B]">
           <Globe className="h-4 w-4 text-[#0284C7] dark:text-[#38BDF8]" />
           <span className="mt-1 text-[11px] font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-            Web & Bulut
+            {t.terminal.pillars.webCloud}
           </span>
         </div>
         <div className="flex flex-col items-center rounded-xl border border-[#E5E3DB]/80 bg-[#F7F6F2] px-2 py-2 text-center dark:border-[#1E2538] dark:bg-[#0D111B]">
           <Cpu className="h-4 w-4 text-[#0284C7] dark:text-[#38BDF8]" />
           <span className="mt-1 text-[11px] font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-            C# & OOP
+            {t.terminal.pillars.csharpOop}
           </span>
         </div>
         <div className="flex flex-col items-center rounded-xl border border-[#E5E3DB]/80 bg-[#F7F6F2] px-2 py-2 text-center dark:border-[#1E2538] dark:bg-[#0D111B]">
           <Database className="h-4 w-4 text-[#0284C7] dark:text-[#38BDF8]" />
           <span className="mt-1 text-[11px] font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-            SQL & ERP
+            {t.terminal.pillars.sqlErp}
           </span>
         </div>
       </div>
@@ -243,7 +231,7 @@ export function InteractiveTerminal() {
                   </span>
                 </div>
                 <div className="pl-2 text-[11px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-                  <TerminalOutputRenderer output={entry.output} />
+                  <TerminalOutputRenderer output={entry.output} t={t} />
                 </div>
               </div>
             ))}
@@ -265,10 +253,10 @@ export function InteractiveTerminal() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="help yazın..."
+            placeholder={t.terminal.inputPlaceholder}
             autoComplete="off"
             spellCheck={false}
-            aria-label="Terminal komutu girin"
+            aria-label={t.terminal.inputAriaLabel}
             className="min-w-0 flex-1 bg-transparent text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none dark:text-[#F8FAFC] dark:placeholder:text-[#64748B]"
           />
         </form>
@@ -276,9 +264,9 @@ export function InteractiveTerminal() {
         {/* Clickable Command Hint Chips */}
         <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[#E5E3DB]/80 pt-2.5 dark:border-[#1E2538]/80">
           <span className="mr-0.5 text-[10px] text-[#475569] dark:text-[#64748B]">
-            Komutlar:
+            {t.terminal.commandsLabel}
           </span>
-          {QUICK_COMMANDS.map((cmd) => (
+          {t.terminal.quickCommands.map((cmd) => (
             <button
               key={cmd}
               type="button"
@@ -294,66 +282,50 @@ export function InteractiveTerminal() {
   );
 }
 
-function TerminalOutputRenderer({ output }: { output: TerminalOutput }) {
+function TerminalOutputRenderer({
+  output,
+  t,
+}: {
+  output: TerminalOutput;
+  t: TranslationBundle;
+}) {
   switch (output.kind) {
     case "help":
       return (
         <ul className="space-y-1">
-          <li>
-            <span className="font-semibold text-[#0284C7] dark:text-[#38BDF8]">
-              hakkimda
-            </span>{" "}
-            — Biyografi ve eğitim bilgisi
-          </li>
-          <li>
-            <span className="font-semibold text-[#0284C7] dark:text-[#38BDF8]">
-              projeler
-            </span>{" "}
-            — Öne çıkan projeler ve GitHub linkleri
-          </li>
-          <li>
-            <span className="font-semibold text-[#0284C7] dark:text-[#38BDF8]">
-              yetenekler
-            </span>{" "}
-            — Kategorize teknik yetenekler
-          </li>
-          <li>
-            <span className="font-semibold text-[#0284C7] dark:text-[#38BDF8]">
-              iletisim
-            </span>{" "}
-            — E-posta ve sosyal medya linkleri
-          </li>
-          <li>
-            <span className="font-semibold text-[#0284C7] dark:text-[#38BDF8]">
-              clear
-            </span>{" "}
-            — Terminal geçmişini temizle
-          </li>
+          {t.terminal.helpItems.map((item) => (
+            <li key={item.cmd}>
+              <span className="font-semibold text-[#0284C7] dark:text-[#38BDF8]">
+                {item.cmd}
+              </span>{" "}
+              — {item.desc}
+            </li>
+          ))}
         </ul>
       );
 
-    case "hakkimda":
+    case "about":
       return (
         <div className="space-y-1">
           <p className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-            {SITE_CONFIG.name} — {SITE_CONFIG.role}
+            {SHARED_CONFIG.name} — {t.hero.role}
           </p>
           <p>
-            {EDUCATION.university} · {EDUCATION.department} ({EDUCATION.grade})
+            {t.about.university} · {t.about.department} ({t.about.grade})
           </p>
-          <p>{SITE_CONFIG.summary}</p>
+          <p>{t.hero.summary}</p>
         </div>
       );
 
-    case "projeler":
+    case "projects":
       return (
         <ul className="space-y-1.5">
-          {PROJECTS.map((project) => (
+          {t.projects.items.map((project) => (
             <li key={project.id} className="flex items-start justify-between gap-2">
               <span className="text-[#0F172A] dark:text-[#F8FAFC]">
                 • {project.shortTitle}{" "}
                 <span className="text-[#475569] dark:text-[#64748B]">
-                  [{project.category}]
+                  [{project.categoryLabel}]
                 </span>
               </span>
               <a
@@ -370,10 +342,10 @@ function TerminalOutputRenderer({ output }: { output: TerminalOutput }) {
         </ul>
       );
 
-    case "yetenekler":
+    case "skills":
       return (
         <div className="space-y-1.5">
-          {SKILL_CATEGORIES.map((cat) => (
+          {t.skills.categories.map((cat) => (
             <div key={cat.id}>
               <span className="font-semibold text-[#0284C7] dark:text-[#38BDF8]">
                 {cat.title}:
@@ -386,38 +358,44 @@ function TerminalOutputRenderer({ output }: { output: TerminalOutput }) {
         </div>
       );
 
-    case "iletisim":
+    case "contact":
       return (
         <div className="space-y-1">
           <div>
-            <span className="text-[#475569] dark:text-[#64748B]">E-posta: </span>
+            <span className="text-[#475569] dark:text-[#64748B]">
+              {t.terminal.emailLabel}
+            </span>
             <a
-              href={`mailto:${SITE_CONFIG.social.email}`}
+              href={`mailto:${SHARED_CONFIG.social.email}`}
               className="text-[#0284C7] underline-offset-2 hover:underline dark:text-[#38BDF8]"
             >
-              {SITE_CONFIG.social.email}
+              {SHARED_CONFIG.social.email}
             </a>
           </div>
           <div>
-            <span className="text-[#475569] dark:text-[#64748B]">GitHub: </span>
+            <span className="text-[#475569] dark:text-[#64748B]">
+              {t.terminal.githubLabel}
+            </span>
             <a
-              href={SITE_CONFIG.social.github}
+              href={SHARED_CONFIG.social.github}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#0284C7] underline-offset-2 hover:underline dark:text-[#38BDF8]"
             >
-              {SITE_CONFIG.social.githubDisplay}
+              {SHARED_CONFIG.social.githubDisplay}
             </a>
           </div>
           <div>
-            <span className="text-[#475569] dark:text-[#64748B]">LinkedIn: </span>
+            <span className="text-[#475569] dark:text-[#64748B]">
+              {t.terminal.linkedinLabel}
+            </span>
             <a
-              href={SITE_CONFIG.social.linkedin}
+              href={SHARED_CONFIG.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#0284C7] underline-offset-2 hover:underline dark:text-[#38BDF8]"
             >
-              {SITE_CONFIG.social.linkedinDisplay}
+              {SHARED_CONFIG.social.linkedinDisplay}
             </a>
           </div>
         </div>
@@ -426,11 +404,12 @@ function TerminalOutputRenderer({ output }: { output: TerminalOutput }) {
     case "error":
       return (
         <p className="text-[#881337] dark:text-[#FDA4AF]">
-          Komut bulunamadı: &ldquo;{output.raw}&rdquo;. Mevcut komutlar için{" "}
+          {t.terminal.unknownPrefix}&ldquo;{output.raw}&rdquo;
+          {t.terminal.unknownSuffix}
           <span className="font-semibold text-[#0284C7] dark:text-[#38BDF8]">
-            help
-          </span>{" "}
-          yazın.
+            {t.terminal.helpCmd}
+          </span>
+          .
         </p>
       );
   }

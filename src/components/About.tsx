@@ -7,12 +7,14 @@ import {
   Layout,
   Workflow,
 } from "lucide-react";
-import { EDUCATION, FOCUS_AREAS } from "@/data/portfolio";
+import { useLanguage } from "./LanguageProvider";
 import { Reveal, SectionHeader } from "./MotionWrapper";
 
 const FOCUS_ICONS = [Blocks, Database, Workflow, Layout] as const;
 
 export function About() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="hakkimda"
@@ -21,9 +23,9 @@ export function About() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="01"
-          eyebrow="Hakkımda & Eğitim"
-          title="Mühendislik Yaklaşımı ve Akademik Altyapı"
-          description="Gerçek dünya problemlerini çözen yazılım mimarileri, veritabanı yönetimi, ERP entegrasyon süreçleri ve kullanıcı dostu arayüzler geliştirmeye odaklanıyorum."
+          eyebrow={t.about.eyebrow}
+          title={t.about.title}
+          description={t.about.description}
         />
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
@@ -36,30 +38,30 @@ export function About() {
                     <GraduationCap className="h-5 w-5" />
                   </div>
                   <span className="rounded-full border border-[#881337]/25 bg-[#881337]/10 px-3 py-1 font-mono text-xs font-semibold text-[#881337] dark:border-[#9F1239]/40 dark:bg-[#9F1239]/15 dark:text-[#FDA4AF]">
-                    {EDUCATION.grade}
+                    {t.about.grade}
                   </span>
                 </div>
 
                 <p className="mt-6 font-mono text-xs font-medium tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
-                  Lisans Eğitimi
+                  {t.about.degreeLabel}
                 </p>
                 <h3 className="mt-1.5 text-xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
-                  {EDUCATION.university}
+                  {t.about.university}
                 </h3>
                 <p className="mt-1 text-base font-medium text-[#0284C7] dark:text-[#38BDF8]">
-                  {EDUCATION.department}
+                  {t.about.department}
                 </p>
 
                 <p className="mt-4 text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-                  {EDUCATION.description}
+                  {t.about.educationDescription}
                 </p>
               </div>
 
               <div className="mt-6 border-t border-[#E5E3DB] pt-4 dark:border-[#1E2538]">
                 <div className="flex items-center justify-between text-xs text-[#475569] dark:text-[#94A3B8]">
-                  <span>Odak Disiplini</span>
+                  <span>{t.about.disciplineLabel}</span>
                   <span className="font-mono font-medium text-[#0F172A] dark:text-[#F8FAFC]">
-                    Sistem Analizi & Yazılım
+                    {t.about.disciplineValue}
                   </span>
                 </div>
               </div>
@@ -68,10 +70,10 @@ export function About() {
 
           {/* Focus Areas Bento Grid */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
-            {FOCUS_AREAS.map((area, idx) => {
+            {t.about.focusAreas.map((area, idx) => {
               const Icon = FOCUS_ICONS[idx % FOCUS_ICONS.length];
               return (
-                <Reveal key={area.title} delay={idx * 0.06}>
+                <Reveal key={idx} delay={idx * 0.06}>
                   <div className="flex h-full flex-col rounded-2xl border border-[#E5E3DB] bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0284C7]/40 hover:shadow-md dark:border-[#1E2538] dark:bg-[#121622] dark:shadow-none dark:hover:border-[#38BDF8]/50">
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#0284C7]/20 bg-[#0284C7]/10 text-[#0284C7] dark:border-[#38BDF8]/20 dark:bg-[#38BDF8]/10 dark:text-[#38BDF8]">
                       <Icon className="h-4 w-4" />
